@@ -1,0 +1,11 @@
+[Unit]
+Description=Data generator that appends a timestamp every 30 seconds
+After=network.target
+
+[Service]
+ExecStart=/bin/bash -c 'while true; do echo "$(date -Is) app is running" >> /var/app/data/app.log; sleep 30; done'
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

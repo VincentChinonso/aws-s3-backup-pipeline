@@ -1,0 +1,3 @@
+# Installed in root's crontab with: sudo crontab -e
+# Runs the backup every 10 minutes using an absolute path.
+*/10 * * * * /usr/local/bin/backup.sh
