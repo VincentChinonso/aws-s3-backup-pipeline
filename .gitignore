@@ -1,0 +1,18 @@
+# Secrets and keys: never commit these
+*.pem
+*.key
+*.ppk
+.aws/
+credentials
+config
+.env
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# macOS files
+.DS_Store
