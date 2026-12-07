@@ -93,7 +93,8 @@ Two route tables decide which subnet is public:
 
 The "public" and "private" labels are not settings. A subnet is public because its route table points internet traffic at an internet gateway, and for no other reason.
 
-[![VPC resource map](screenshots/step-01a-vpc-resource-map.png)](screenshots/step-01a-vpc-resource-map.png)
+<img width="1919" height="923" alt="resource map" src="https://github.com/user-attachments/assets/7f64cb56-126c-40bc-b5c7-98d7a74084a3" />
+
 *Figure 1: Resource map of `backup-vpc` showing the two subnets, route tables and internet gateway.*
 
 [![Route tables](screenshots/step-01b-route-tables.png)](screenshots/step-01b-route-tables.png)
@@ -110,8 +111,9 @@ Two security groups chain together:
 
 `0.0.0.0/0` is never used on SSH. The bastion (`bastion-host`) is an Ubuntu 24.04 `t3.micro` in the public subnet with a public IP.
 
-[![Security group rules](screenshots/step-02-security-group-rules.png)](screenshots/step-02-security-group-rules.png)
-*Figure 3: Inbound rules for `bastion-sg` (My IP) and `app-sg` (source is the bastion security group).*
+<img width="1913" height="879" alt="bastion sg" src="https://github.com/user-attachments/assets/7d0805f9-85ef-4375-93d0-7cc219128f37" /><img width="1915" height="800" alt="app sg" src="https://github.com/user-attachments/assets/38568802-d4bd-4298-9d88-90230115762c" />
+
+*Figure 3: Inbound rules for `bastion-sg` (source is my IP) and `app-sg` (source is the bastion security group).*
 
 ---
 
@@ -130,7 +132,8 @@ ssh ubuntu@<app-server-private-ip>
 [![App server has no public IP](screenshots/step-03a-app-server-no-public-ip.png)](screenshots/step-03a-app-server-no-public-ip.png)
 *Figure 4: The app server with a private IP only and an empty public IPv4 field.*
 
-[![SSH hop](screenshots/step-03b-ssh-hop.png)](screenshots/step-03b-ssh-hop.png)
+<img width="522" height="428" alt="ssh hop 1" src="https://github.com/user-attachments/assets/cba986ab-a032-4c5a-8239-2b23a7cb91c0" />
+
 *Figure 5: The SSH hop through the bastion, with the prompt showing the private IP.*
 
 ---
